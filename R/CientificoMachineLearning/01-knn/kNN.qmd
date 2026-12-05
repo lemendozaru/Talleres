@@ -1,0 +1,36 @@
+---
+title: "kNN"
+format: html
+editor: visual
+---
+
+## Reconocer señales
+
+Aplicaremos un clasificador kNN para ayudar a un coche autónomo a reconocer una señal vial. Para ello, cargaremos los conjuntos de datos y la librería necesarios.
+
+```{r}
+# Cargamos "class"
+library(class)
+
+# Leemos nuestro dataset de prueba 
+signs <- read.csv("datasets/signs.csv")
+nextSigns <- read.csv("datasets/next_sign.csv")
+
+# Mostramos solo una pequeña parte de nuestros datos
+head(signs, 5)
+
+head(nextSigns)
+```
+
+Toca crear el vector de etiquetas a partir de los datos de entrenamiento:
+
+```{r}
+signsTypes <- c(signs$sign_type)
+```
+
+Ahora clasificamos la siguiente señal mediante kNN:
+
+```{r}
+knn(train = signs[-1], test = nextSigns[-1], cl = signsTypes)
+nextSigns
+```
