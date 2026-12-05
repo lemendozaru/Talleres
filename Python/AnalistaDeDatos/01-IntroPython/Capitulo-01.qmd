@@ -1,0 +1,201 @@
+---
+title: "Introducción a Python"
+format:
+  html:
+    toc: true
+editor: visual
+---
+
+## Operadores aritméticos
+
+Python puede usarse como calculadora.
+
+```{python}
+# Suma
+5 + 8
+```
+
+```{python}
+# Resta
+10 - 6
+```
+
+```{python}
+# Multiplicación
+4 * 3
+```
+
+```{python}
+# División
+24 / 6
+```
+
+```{python}
+# Potencia
+2**3
+```
+
+```{python}
+# Módulo
+23 % 6
+```
+
+## Variables
+
+Una variable permite hacer referencia a un valor mediante un nombre.
+
+```{python}
+x = 5
+x
+```
+
+### Cálculos con variables
+
+Se aplican los operadores aritméticos vistos antes:
+
+```{python}
+# Variable con el ahorro mensual
+ahorroMes = 100
+
+# Variable con el número de meses
+numMeses = 5
+
+# Calcular el resultado
+ahorroTotal = ahorroMes * numMeses
+ahorroTotal
+```
+
+### Tipos de variables
+
+Anteriormente se usaron variables de tipo entero. Pero existe el tipo flotante o `float`, el tipo cadena o caracter `str` o el tipo lógico o `bool`.
+
+```{python}
+# Saber el tipo de dato
+mitad = 0.5
+type(mitad)
+```
+
+```{python}
+saludo = "¡Hola!"
+type(saludo)
+```
+
+```{python}
+esBueno = True
+type(esBueno)
+```
+
+## Listas
+
+Son un tipo de dato compuesto que permite agrupar varios valores a la vez.
+
+```{python}
+# Áreas de las zonas
+salon = 11.25
+cocina = 18.0
+sala = 20.0
+recamara = 10.75
+ducha = 9.5
+
+# Crear lista
+areas = [salon, cocina, sala, recamara, ducha]
+areas
+```
+
+### Agregar nombre a los elementos
+
+```{python}
+# Agregar los nombres
+areas = ["salón", salon, "cocina", cocina, "sala", sala, "recámara",
+        recamara, "baño", ducha]
+areas
+```
+
+### Lista de listas
+
+Es posible mejorar el agrupamiento de los datos:
+
+```{python}
+# Crear lista de listas
+casa = [["salón", salon],
+        ["cocina", cocina],
+        ["sala", sala],
+        ["recámara", recamara],
+        ["baño", ducha]]
+casa
+```
+
+```{python}
+type(casa)
+```
+
+### Indexar
+
+Se realiza con corchetes, cuenta desde 0 y también admite indexado negativo:
+
+```{python}
+# Mostrar segundo elemento
+areas[1]
+```
+
+```{python}
+# Mostrar último elemento
+areas[-1]
+```
+
+```{python}
+# Mostrar quinto elemento
+areas[5]
+```
+
+### Segmentar listas
+
+Seleccionar varios elementos a la vez
+
+```{python}
+# Segmentar los primeros 6 elementos
+areas[:6]
+```
+
+```{python}
+# Segmentar los últimos cuatro elementos
+areas[-4:]
+```
+
+### Segmentar listas de listas
+
+```{python}
+# Obtener el área del baño
+casa[4][1]
+```
+
+### Sustituir elementos
+
+```{python}
+# Actualizar área del baño
+areas[-1] = 10.50
+areas
+```
+
+```{python}
+# Actualizar nombre de "sala" a "descanso"
+areas[4] = "descanso"
+areas
+```
+
+### Ampliar listas
+
+```{python}
+# Agregar "piscina" y su área de 24.5
+areas2 = areas + ["piscina", 24.5, "caseta", 10.0]
+areas2
+```
+
+### Eliminar elementos
+
+```{python}
+# Eliminar la caseta y su aŕea
+del areas2[-1]
+del areas2[-1]
+areas2
+```

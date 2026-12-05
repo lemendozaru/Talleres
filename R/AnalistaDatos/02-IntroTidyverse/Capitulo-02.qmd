@@ -1,0 +1,171 @@
+---
+title: "Introducción al Tidyverso"
+format: 
+  html:
+    toc: true
+editor: visual
+---
+
+## Cargar lo necesario
+
+Comenzamos cargando el conjunto de datos `gapminder.tsv` y el paquete `dplyr`. Si apareciera un mensaje de que no hay determinado paquete, hay que instalarlo primero y por única vez:
+
+```{r}
+# Cargar dplyr
+library(dplyr)
+
+# Cargar el conjunto de datos con separador "tab"
+gapminder <- read.csv("datasets/gapminder.tsv", sep = "\t")
+
+# Mostrar primeras observaciones
+head(gapminder)
+```
+
+## Filtrar
+
+El verbo `filter` extrae determinadas observaciones con base en una condición.
+
+```{r}
+# Filtrar para el año 1957
+gapminder |> 
+  filter(year == 1957)
+```
+
+```{r}
+# Filtrar para China y el 2002
+gapminder |> 
+  filter(country == "China", year == 2002)
+```
+
+## Ordenar
+
+El verbo `arrange` ordena las observaciones con base en una variable.
+
+```{r}
+# Ordenar el dataset con base en "lifeExp"
+gapminder |> 
+  arrange(lifeExp)
+```
+
+```{r}
+# Ordenar en orden descendente
+gapminder |> 
+  arrange(desc(lifeExp))
+```
+
+```{r}
+# Mostrar datos de 1957 y ordenar descedentemente con base en "pop"
+gapminder |> 
+  filter(year == 1957) |> 
+    arrange(desc(pop))
+```
+
+## Mutar
+
+Este verbo permite alterar una columna o directamente crear otra y agregarla al conjunto de datos.
+
+```{r}
+# Mutar "lifeExp" para multiplicarla por 12 y agregar "lifeExpMonths"
+gapminder |> 
+  mutate(lifeExpMonths = lifeExp * 12)
+```
+
+```{r}
+# Extraer datos para el 2007, mutar "lifeExp" para mostrarla en meses y ordenar
+# de manera descendente
+gapminder |> 
+  filter(year == 2007) |> 
+    mutate(lifeExpMonths = lifeExp * 12) |> 
+      arrange(desc(lifeExpMonths))
+```
+
+## Visualizar
+
+### Cargar lo necesario
+
+```{r}
+# Cargamos "ggplot2"
+library(ggplot2)
+```
+
+```{r}
+# Filtramos para 1952 y asignamos una nueva variable
+gapminder1952 <- gapminder |> 
+  filter(year == 1952)
+gapminder1952
+```
+
+### Crear diagramas
+
+```{r}
+# Crear diagrama de dispersión
+ggplot(data = gapminder1952, aes(x = pop, y = gdpPercap)) +
+  geom_point()
+```
+
+```{r}
+# Crear otro diagrama de dispersión
+ggplot(data = gapminder1952, aes(x = pop, y = lifeExp)) +
+  geom_point()
+```
+
+### Cambiar de escala
+
+Cambiar el eje *x* a escala logarítmica:
+
+```{r}
+ggplot(data = gapminder1952, aes(x = pop, y = lifeExp)) +
+  geom_point() +
+  scale_x_log10()
+```
+
+Cambiar ambos ejes a escala logarítmica:
+
+```{r}
+ggplot(data = gapminder1952, aes(x = pop, y = gdpPercap)) +
+  geom_point() +
+  scale_x_log10() +
+  scale_y_log10()
+```
+
+### Agregar colores distintos
+
+```{r}
+# Agregar color para cada continente
+ggplot(data = gapminder1952, aes(x = pop, y = lifeExp, color = continent)) +
+  geom_point() +
+  scale_x_log10()
+```
+
+### Agregar tamaños distintos
+
+```{r}
+# Agregar tamaños diferentes para el PIB per cápita
+ggplot(data = gapminder1952, aes(x = pop, y = lifeExp,
+                                 color = continent,
+                                 size = gdpPercap)) +
+  geom_point() +
+  scale_x_log10()
+```
+
+### Facetación
+
+```{r}
+# Crear un gráfico por continente
+ggplot(data = gapminder1952, aes(x = pop, y = lifeExp)) +
+  geom_point() +
+  scale_x_log10() +
+  facet_wrap(~ continent)
+```
+
+```{r}
+# Crear facetas por año
+ggplot(data = gapminder, aes(x = gdpPercap, y = lifeExp,
+                                 color = continent, 
+                                 size = pop)) +
+  geom_point() +
+  scale_x_log10() +
+  facet_wrap(~ year)
+```
+
+## Resumir

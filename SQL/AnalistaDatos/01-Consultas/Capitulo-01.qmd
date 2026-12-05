@@ -1,0 +1,132 @@
+---
+title: "Introducción a SQL"
+format:
+  html:
+    toc: true
+editor: visual
+---
+
+## Preparando el entorno
+
+Lo primero a realizar es instalar `SQLite` y `Python`, si aún no se hace. Enseguida hay que crear una carpeta llamada `datasets` y guardar ahí el script `crearDB.py`. Luego lo ejecutamos para generar la base de datos de ejemplo con la que se estará trabajando, la cual será creada en el mismo directorio.
+
+## Conectar con la base de datos
+
+Se hará uso de Python para realizar las consultas, por medio de SQLite3. Esto es con la finalidad de familiarizarse con un flujo de trabajo más cercano al real, en el cual se utilizan ambas tecnologías de manera complementaria.
+
+En este taller se usará Quarto en modo de cuaderno, pero los códigos proporcionados pueden ser utilizados en forma de scripts o en la consola interactiva de manera indistinta.
+
+```{python}
+import sqlite3
+
+# Pandas es opcional
+import pandas as pd
+
+con = sqlite3.connect("datasets/libreria.db")
+cur = con.cursor()
+```
+
+Las variables `con` y `cur` son alias de los comandos `sqlite3.connect("db.db")` y `connect.cursor()`, respectivamente. Estos nos permiten conectar y ejecutar comandos en SQLite a través de Python.
+
+## Escribir consultas
+
+Mostrar el nombre de los primeros diez clientes:
+
+```{python}
+cur.execute("SELECT nombre FROM clientes LIMIT 10")
+filas = cur.fetchall()
+filas
+```
+
+Se puede notar que la consulta se devuelve sin formato. Es posible mejorarlo utilizando la librería `pandas`. Si se desea utilizar, la secuencia de comandos es la siguiente:
+
+```{python}
+df = pd.read_sql_query("SELECT nombre FROM clientes LIMIT 10", con)
+df
+```
+
+### Seleccionar varios campos
+
+Se puede con dos campos:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT nombre, ciudad FROM clientes LIMIT 10", con
+)
+df
+```
+
+
+E incluso con tres:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT nombre, ciudad, email FROM clientes LIMIT 10", con
+)
+df
+```
+
+Se pueden mostrar todos los campos:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT * FROM clientes LIMIT 10", con
+)
+df
+```
+
+### Uso de alias
+
+Se puede alterar el nombre de la columna para la consulta, sin que realmente se cambie el nombre en la tabla original.
+
+```{python}
+df = pd.read_sql_query(
+"SELECT nombre AS name, ciudad FROM clientes LIMIT 10", con
+)
+df
+```
+
+### Seleccionar registros distintos
+
+En ocasiones se desea seleccionar valores no duplicados. Para ello se usa:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT DISTINCT ciudad FROM clientes", con
+)
+df
+```
+
+También funciona con varios campos:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT DISTINCT ciudad, fecha_registro FROM clientes", con
+)
+df
+```
+
+## Vistas
+
+Son tablas temporales o virtuales que resultan de otra consulta guardada y se actualizan automáticamente. Aquí no se puede utilizar simplemente `read_sql_query()`, se debe cambiar el enfoque a un `execute()`:
+
+```{python}
+cur.execute("""
+CREATE VIEW IF NOT EXISTS identificador AS
+SELECT id, nombre FROM clientes
+ORDER BY id LIMIT 10
+""")
+con.commit()
+```
+
+Y ahora ya se puede realizar la consulta sobre la vista:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT nombre FROM identificador", con
+)
+df
+```
+
+
+
