@@ -1,0 +1,110 @@
+---
+title: "SQL Intermedio"
+format:
+  html:
+    toc: true
+editor: visual
+---
+
+## Conectar con la base de datos
+
+Se trabajará con una base de datos preexistente.
+
+```{python}
+# Importar pandas y SQLite
+import pandas as pd
+import sqlite3
+
+# Conectar con la base de datos
+con = sqlite3.connect("datasets/movies.db")
+cur = con.cursor()
+```
+
+## Contar
+
+Para conocer cuántos registros tiene un campo (sirve para detectar faltantes):
+
+```{python}
+# Contar cuántos registros tiene "film_id"
+df = pd.read_sql_query(
+"SELECT COUNT(film_id) AS count_film_id FROM reviews", con
+)
+df
+```
+
+Para saber cuántos registros tiene una tabla, basta con:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT COUNT(*) AS count_records FROM people", con
+)
+df
+```
+
+### Contar más campos
+
+También se puede contar más de un campo en una sola consulta:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT COUNT(language) AS c_languages,COUNT(country) AS c_countries FROM films",
+con
+)
+df
+```
+
+## Quitar duplicados
+
+Si se desea saber cuáles elementos son únicos en un campo:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT DISTINCT country FROM films LIMIT 10",
+con
+)
+df
+```
+
+y para contarlos:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT COUNT(DISTINCT country) AS c_d_countries FROM films",
+con
+)
+df
+```
+
+## Filtrar
+
+Si se quiere seleccionar registros que cumplan una condición. Por ejemplo, tomar las películas que hayan salido después del año 2000:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT title FROM films WHERE release_year > 2000 LIMIT 10",
+con
+)
+df
+```
+
+Seleccionar `film_id` y `facebook_likes` de los diez primeros registros con menos de 1000 *likes* en la tabla `reviews`:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT film_id, facebook_likes FROM reviews WHERE facebook_likes < 1000 LIMIT 10",
+con
+)
+df
+```
+
+### Filtrar texto
+
+Debe utilizarse comillas simples:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT COUNT(language) AS c_spanish FROM films WHERE language = 'Spanish'",
+con
+)
+df
+```
