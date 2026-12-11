@@ -1,0 +1,176 @@
+---
+title: "SQL Intermedio"
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+editor: visual
+---
+
+## Conectar con la base de datos
+
+Se trabajará con una base de datos preexistente.
+
+```{python}
+# Importar pandas y SQLite
+import pandas as pd
+import sqlite3
+
+# Conectar con la base de datos
+con = sqlite3.connect("datasets/movies.db")
+cur = con.cursor()
+```
+
+## Filtrar
+
+Si se quiere seleccionar registros que cumplan una condición. Por ejemplo, tomar las películas que hayan salido después del año 2000:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT title FROM films WHERE release_year > 2000 LIMIT 10;", con)
+
+df
+```
+
+Seleccionar `film_id` y `facebook_likes` de los diez primeros registros con menos de 1000 *likes* en la tabla `reviews`:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT film_id, facebook_likes FROM reviews WHERE facebook_likes < 1000 LIMIT 10;", con)
+
+df
+```
+
+### Filtrar texto
+
+Debe utilizarse comillas simples:
+
+```{python}
+df = pd.read_sql_query(
+"SELECT COUNT(language) AS c_spanish FROM films WHERE language = 'Spanish';", con)
+
+df
+```
+
+### Filtrar con varios criterios
+
+#### AND
+
+```{python}
+# Seleccionar título y año de lanzamiento para películas en alemán estrenadas
+# antes del 2000
+df = pd.read_sql_query(
+"SELECT title, release_year FROM films WHERE language = 'German' AND release_year < 2000;", con)
+
+df
+```
+
+```{python}
+# Ahora usar el mismo criterio pero seleccionar películas lanzadas después del 2000
+df = pd.read_sql_query(
+"SELECT title, release_year FROM films WHERE language = 'German' AND release_year > 2000;", con)
+
+df
+```
+
+```{python}
+# Seleccionar todos los detalles de las películas en alemán estrenadas después del 2000 pero antes del 2010
+df = pd. read_sql_query(
+"SELECT * FROM films WHERE language = 'German' AND (release_year > 2000 AND release_year < 2010);", con)
+
+df
+```
+
+#### OR
+
+```{python}
+# Seleccionar título y año de lanzamiento para películas estrenadas en 1990 o 1999
+df = pd.read_sql_query(
+"SELECT title, release_year FROM films WHERE release_year == 1990 OR release_year == 1999;", con)
+
+df
+```
+
+#### BETWEEN
+
+```{python}
+# Seleccionar título y año de lanzamiento de todas las películas estrenadas desde 1990 hasta el 2000
+df = pd.read_sql_query(
+"SELECT title, release_year FROM films WHERE release_year BETWEEN 1990 AND 2000;", con)
+
+df
+```
+
+### Filtrar patrones de texto
+
+Útiles para filtrar texto pero no palabras completas. Se usan los comodines `%` y `_`. El segundo solo devuelve un caracter.
+
+```{python}
+# Seleccionar nombres de personas que comiencen por "B"
+df = pd.read_sql_query(
+"SELECT name FROM people WHERE name LIKE 'B%';", con)
+
+df
+```
+
+```{python}
+# Seleccionar nombres de personas que tengan "r" como segunda letra
+df = pd.read_sql_query(
+"SELECT name FROM people WHERE name LIKE '_r%';", con)
+
+df
+```
+
+```{python}
+# Seleccionar nombres que no empiecen por "A"
+df = pd.read_sql_query(
+"SELECT name FROM people WHERE name NOT LIKE 'A%';", con)
+
+df
+```
+
+### Filtro IN
+
+```{python}
+# Seleccionar título y año de lanzamiento de todas las películas estrenadas en 1990 o 2000 de más de dos horas
+df = pd.read_sql_query(
+"SELECT title, release_year FROM films WHERE duration > 120 AND release_year IN (1990, 2000);", con)
+
+df
+```
+
+```{python}
+# Seleccionar título y lenguaje de todas las películas en alemán, español o francés
+df = pd.read_sql_query(
+"SELECT title, language FROM films WHERE language IN ('German', 'Spanish', 'French');", con)
+
+df
+```
+
+```{python}
+# Seleccionar título, clasificación y lenguaje de todas las películas con clasificación NC-17 o R en inglés, italiano o griego
+df = pd.read_sql_query(
+"SELECT title, certification, language FROM films WHERE certification IN ('NC-17', 'R') AND language IN ('English', 'Italian', 'Greek');", con)
+
+df
+```
+
+### Nulos
+
+Son valores faltantes.
+
+```{python}
+# Seleccionar el título de películas sin presupuesto asociado y darle un alias
+df = pd.read_sql_query(
+"SELECT title AS no_budget_info FROM films WHERE budget IS NULL;", con)
+
+df
+```
+
+```{python}
+# Contar el número de películas con idioma asociado y darle un alias
+df = pd.read_sql_query(
+"SELECT COUNT(*) AS language_known FROM films WHERE language IS NOT NULL;", con)
+
+df
+```

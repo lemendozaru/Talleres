@@ -1,0 +1,24 @@
+---
+title: "SQL Intermedio"
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+editor: visual
+---
+
+## Conectar con la base de datos
+
+Se trabajará con una base de datos preexistente.
+
+```{python}
+# Importar pandas y SQLite
+import pandas as pd
+import sqlite3
+
+# Conectar con la base de datos
+con = sqlite3.connect("datasets/movies.db")
+cur = con.cursor()
+```
+
+## Resumir numéricos

@@ -3,6 +3,7 @@ title: "Introducción a SQL"
 format:
   html:
     toc: true
+    code-overflow: wrap
 editor: visual
 ---
 

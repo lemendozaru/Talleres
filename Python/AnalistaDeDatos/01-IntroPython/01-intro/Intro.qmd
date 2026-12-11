@@ -1,0 +1,87 @@
+---
+title: "Introducción a Python"
+format:
+  html:
+    toc: true
+editor: visual
+---
+
+## Operadores aritméticos
+
+Python puede usarse como calculadora.
+
+```{python}
+# Suma
+5 + 8
+```
+
+```{python}
+# Resta
+10 - 6
+```
+
+```{python}
+# Multiplicación
+4 * 3
+```
+
+```{python}
+# División
+24 / 6
+```
+
+```{python}
+# Potencia
+2**3
+```
+
+```{python}
+# Módulo
+23 % 6
+```
+
+## Variables
+
+Una variable permite hacer referencia a un valor mediante un nombre.
+
+```{python}
+x = 5
+x
+```
+
+### Cálculos con variables
+
+Se aplican los operadores aritméticos vistos antes:
+
+```{python}
+# Variable con el ahorro mensual
+ahorroMes = 100
+
+# Variable con el número de meses
+numMeses = 5
+
+# Calcular el resultado
+ahorroTotal = ahorroMes * numMeses
+ahorroTotal
+```
+
+### Tipos de variables
+
+Anteriormente se usaron variables de tipo entero. Pero existe el tipo flotante o `float`, el tipo cadena o caracter `str` o el tipo lógico o `bool`.
+
+```{python}
+# Saber el tipo de dato
+mitad = 0.5
+type(mitad)
+```
+
+```{python}
+saludo = "¡Hola!"
+type(saludo)
+```
+
+```{python}
+esBueno = True
+type(esBueno)
+```
+

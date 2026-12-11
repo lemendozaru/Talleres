@@ -3,6 +3,7 @@ title: "SQL Intermedio"
 format:
   html:
     toc: true
+    code-overflow: wrap
 editor: visual
 ---
 
@@ -75,36 +76,4 @@ con
 df
 ```
 
-## Filtrar
 
-Si se quiere seleccionar registros que cumplan una condición. Por ejemplo, tomar las películas que hayan salido después del año 2000:
-
-```{python}
-df = pd.read_sql_query(
-"SELECT title FROM films WHERE release_year > 2000 LIMIT 10",
-con
-)
-df
-```
-
-Seleccionar `film_id` y `facebook_likes` de los diez primeros registros con menos de 1000 *likes* en la tabla `reviews`:
-
-```{python}
-df = pd.read_sql_query(
-"SELECT film_id, facebook_likes FROM reviews WHERE facebook_likes < 1000 LIMIT 10",
-con
-)
-df
-```
-
-### Filtrar texto
-
-Debe utilizarse comillas simples:
-
-```{python}
-df = pd.read_sql_query(
-"SELECT COUNT(language) AS c_spanish FROM films WHERE language = 'Spanish'",
-con
-)
-df
-```

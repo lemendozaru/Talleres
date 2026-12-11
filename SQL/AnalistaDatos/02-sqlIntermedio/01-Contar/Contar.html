@@ -64,18 +64,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="Capitulo-02_files/libs/clipboard/clipboard.min.js"></script>
-<script src="Capitulo-02_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="Capitulo-02_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="Capitulo-02_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="Capitulo-02_files/libs/quarto-html/popper.min.js"></script>
-<script src="Capitulo-02_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="Capitulo-02_files/libs/quarto-html/anchor.min.js"></script>
-<link href="Capitulo-02_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="Capitulo-02_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="Capitulo-02_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="Capitulo-02_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="Capitulo-02_files/libs/bootstrap/bootstrap-de19982cc353248d2be4c7710e8a0edb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="Contar_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Contar_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Contar_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Contar_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="Contar_files/libs/quarto-html/popper.min.js"></script>
+<script src="Contar_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Contar_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Contar_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Contar_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Contar_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Contar_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Contar_files/libs/bootstrap/bootstrap-54341a2f1ff1d2c905942713e2ff56f8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
@@ -97,10 +97,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#contar-más-campos" id="toc-contar-más-campos" class="nav-link" data-scroll-target="#contar-más-campos">Contar más campos</a></li>
   </ul></li>
   <li><a href="#quitar-duplicados" id="toc-quitar-duplicados" class="nav-link" data-scroll-target="#quitar-duplicados">Quitar duplicados</a></li>
-  <li><a href="#filtrar" id="toc-filtrar" class="nav-link" data-scroll-target="#filtrar">Filtrar</a>
-  <ul class="collapse">
-  <li><a href="#filtrar-texto" id="toc-filtrar-texto" class="nav-link" data-scroll-target="#filtrar-texto">Filtrar texto</a></li>
-  </ul></li>
   </ul>
 </nav>
 </div>
@@ -128,7 +124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="conectar-con-la-base-de-datos" class="level2">
 <h2 class="anchored" data-anchor-id="conectar-con-la-base-de-datos">Conectar con la base de datos</h2>
 <p>Se trabajará con una base de datos preexistente.</p>
-<div id="29db23ed" class="cell" data-execution_count="1">
+<div id="f4df497d" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Importar pandas y SQLite</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sqlite3</span>
@@ -141,13 +137,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="contar" class="level2">
 <h2 class="anchored" data-anchor-id="contar">Contar</h2>
 <p>Para conocer cuántos registros tiene un campo (sirve para detectar faltantes):</p>
-<div id="6b1c9730" class="cell" data-execution_count="2">
+<div id="86df71ea" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Contar cuántos registros tiene "film_id"</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_sql_query(</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">"SELECT COUNT(film_id) AS count_film_id FROM reviews"</span>, con</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="46">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 
 
@@ -170,12 +166,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Para saber cuántos registros tiene una tabla, basta con:</p>
-<div id="cf7021a4" class="cell" data-execution_count="3">
+<div id="7835a329" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_sql_query(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="st">"SELECT COUNT(*) AS count_records FROM people"</span>, con</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="47">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 
 
@@ -200,13 +196,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="contar-más-campos" class="level3">
 <h3 class="anchored" data-anchor-id="contar-más-campos">Contar más campos</h3>
 <p>También se puede contar más de un campo en una sola consulta:</p>
-<div id="da931907" class="cell" data-execution_count="4">
+<div id="bec8049a" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_sql_query(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="st">"SELECT COUNT(language) AS c_languages,COUNT(country) AS c_countries FROM films"</span>,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>con</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="48">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
 
@@ -235,13 +231,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="quitar-duplicados" class="level2">
 <h2 class="anchored" data-anchor-id="quitar-duplicados">Quitar duplicados</h2>
 <p>Si se desea saber cuáles elementos son únicos en un campo:</p>
-<div id="d6fdac09" class="cell" data-execution_count="5">
+<div id="d6d604be" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_sql_query(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="st">"SELECT DISTINCT country FROM films LIMIT 10"</span>,</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>con</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="49">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 
 
@@ -300,13 +296,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>y para contarlos:</p>
-<div id="23b0717a" class="cell" data-execution_count="6">
+<div id="73a2c9a3" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_sql_query(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="st">"SELECT COUNT(DISTINCT country) AS c_d_countries FROM films"</span>,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>con</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="50">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 
 
@@ -328,182 +324,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-</section>
-<section id="filtrar" class="level2">
-<h2 class="anchored" data-anchor-id="filtrar">Filtrar</h2>
-<p>Si se quiere seleccionar registros que cumplan una condición. Por ejemplo, tomar las películas que hayan salido después del año 2000:</p>
-<div id="1eebdbe3" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_sql_query(</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="st">"SELECT title FROM films WHERE release_year &gt; 2000 LIMIT 10"</span>,</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>con</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="51">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">title</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>15 Minutes</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>3000 Miles to Graceland</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>A Beautiful Mind</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>A Knight's Tale</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>A.I. Artificial Intelligence</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
-<td>Ali</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">6</th>
-<td>Alias Betty</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">7</th>
-<td>All the Queen's Men</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">8</th>
-<td>Along Came a Spider</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">9</th>
-<td>AmÃ©lie</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<p>Seleccionar <code>film_id</code> y <code>facebook_likes</code> de los diez primeros registros con menos de 1000 <em>likes</em> en la tabla <code>reviews</code>:</p>
-<div id="619d8739" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_sql_query(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="st">"SELECT film_id, facebook_likes FROM reviews WHERE facebook_likes &lt; 1000 LIMIT 10"</span>,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>con</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="52">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">film_id</th>
-<th data-quarto-table-cell-role="th">facebook_likes</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>3405</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
-<td>478</td>
-<td>491</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
-<td>74</td>
-<td>930</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
-<td>740</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
-<td>2869</td>
-<td>689</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
-<td>1181</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">6</th>
-<td>2020</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">7</th>
-<td>2312</td>
-<td>912</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">8</th>
-<td>1820</td>
-<td>872</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">9</th>
-<td>831</td>
-<td>975</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<section id="filtrar-texto" class="level3">
-<h3 class="anchored" data-anchor-id="filtrar-texto">Filtrar texto</h3>
-<p>Debe utilizarse comillas simples:</p>
-<div id="f1199116" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_sql_query(</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="st">"SELECT COUNT(language) AS c_spanish FROM films WHERE language = 'Spanish'"</span>,</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>con</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="53">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">c_spanish</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
-<td>40</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-</section>
 </section>
 
 </main>
