@@ -1,0 +1,119 @@
+---
+title: "Resumir"
+format: 
+  html:
+    toc: true
+editor: visual
+---
+
+## Cargar lo necesario
+
+```{r}
+# Cargar paquetes
+library(dplyr)
+library(ggplot2)
+
+# Importar datos con separador tipo tabulador
+gapminder <- read.csv("datasets/gapminder.tsv", sep = "\t")
+```
+
+## Resumir
+
+```{r}
+# Calcular la mediana de la esperanza de vida y guardarla como otra variable
+gapminder |> 
+  summarise(medianaLifeExp = median(lifeExp))
+```
+
+### Resumir y filtrar
+
+```{r}
+# Calcular la mediana de la esperanza de vida para el año 1957
+gapminder |> 
+  filter(year == 1957) |> 
+    summarise(medianaLifeExp = median(lifeExp))
+```
+
+### Resumir varias variables
+
+```{r}
+# Encontrar la esperanza de vida mediana así como el máximo PIB per cápita en 1957
+gapminder |> 
+  filter(year == 1957) |> 
+    summarise(medianaLifeExp = median(lifeExp),
+              maxGdpPercap = max(gdpPercap))
+```
+
+## Agrupar
+
+Permite resumir el conjunto de datos de manera agrupada. Por ejemplo, resumir la esperanza de vida por cada año, así no es necesario filtrar cada vez por año.
+
+```{r}
+# Calcular la esperanza de vida mediana y el máximo PIB per cápita por cada año
+gapminder |> 
+  group_by(year) |> 
+    summarise(medianaLifeExp = median(lifeExp),
+              maxGdpPercap = max(gdpPercap))
+```
+
+```{r}
+# Calcular los mismos datos anteriores pero para el 1957 y por continente
+gapminder |> 
+  filter(year == 1957) |> 
+    group_by(continent) |> 
+      summarise(medianaLifeExp = median(lifeExp),
+                maxGdpPercap = max(gdpPercap))
+```
+
+```{r}
+# Agrupar con año y continente para encontrar las mismas medidas
+gapminder |> 
+  group_by(year, continent) |> 
+    summarise(medianaLifeExp = median(lifeExp),
+              maxGdpPercap = max(gdpPercap))
+```
+
+## Visualizar datos resumidos
+
+Utilizar un nuevo conjunto de datos para visualizar el cambio de la mediana de la esperanza de vida a través del tiempo en un diagrama de dispersión que incluya el cero en la vertical.
+
+```{r}
+# Crear el subconjunto de datos
+anualmente <- gapminder |> 
+  group_by(year) |> 
+    summarise(medianaLifeExp = median(lifeExp))
+
+# Crear el diagrama de dispersión
+ggplot(anualmente, aes(x = year, y = medianaLifeExp)) +
+  geom_point() + # Diagrama de dispersión
+  expand_limits(y = 0) # Expandir el eje y
+```
+
+```{r}
+# Visualizar el PIB per cápita anual por continente
+anualContinental <- gapminder |> 
+  group_by(continent, year) |> 
+    summarise(medianaGdpPercap = median(gdpPercap))
+
+# Graficar por continente
+ggplot(anualContinental, aes(x = year, y = medianaGdpPercap, color = continent)) +
+  geom_point() +
+  expand_limits(y = 0)
+```
+
+```{r}
+# Comparar la mediana de esperanza de vida y la mediana del PIB per cápita para el 2007 por cada continente
+
+# Resumir
+continental <- gapminder |> 
+  filter(year == 2007) |> 
+    group_by(continent) |> 
+      summarise(medianaLifeExp = median(lifeExp),
+                medianaGdpPercap = median(gdpPercap))
+
+# Graficar
+ggplot(continental, aes(x = medianaGdpPercap, y = medianaLifeExp, 
+                        color = continent)) +
+  geom_point() +
+  expand_limits(y = 40)
+```

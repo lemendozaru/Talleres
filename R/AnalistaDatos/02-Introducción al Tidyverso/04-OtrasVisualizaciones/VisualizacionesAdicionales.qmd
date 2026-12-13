@@ -1,0 +1,20 @@
+---
+title: "VisualizacionesAdicionales"
+format: 
+  html:
+    toc: true
+editor: visual
+---
+
+## Cargar lo necesario
+
+```{r}
+# Paquetes
+library(dplyr)
+library(ggplot2)
+
+# Datos
+gapminder <- read.csv("datasets/gapminder.tsv")
+```
+
+## Gráficos de líneas

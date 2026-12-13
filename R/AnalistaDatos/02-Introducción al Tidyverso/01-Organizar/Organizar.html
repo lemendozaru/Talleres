@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Introducción al Tidyverso</title>
+<title>Organizar</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -64,18 +64,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="Capitulo-02_files/libs/clipboard/clipboard.min.js"></script>
-<script src="Capitulo-02_files/libs/quarto-html/quarto.js" type="module"></script>
-<script src="Capitulo-02_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="Capitulo-02_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="Capitulo-02_files/libs/quarto-html/popper.min.js"></script>
-<script src="Capitulo-02_files/libs/quarto-html/tippy.umd.min.js"></script>
-<script src="Capitulo-02_files/libs/quarto-html/anchor.min.js"></script>
-<link href="Capitulo-02_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="Capitulo-02_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="Capitulo-02_files/libs/bootstrap/bootstrap.min.js"></script>
-<link href="Capitulo-02_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="Capitulo-02_files/libs/bootstrap/bootstrap-de19982cc353248d2be4c7710e8a0edb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="Organizar_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Organizar_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Organizar_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Organizar_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="Organizar_files/libs/quarto-html/popper.min.js"></script>
+<script src="Organizar_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Organizar_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Organizar_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Organizar_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Organizar_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Organizar_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Organizar_files/libs/bootstrap/bootstrap-de19982cc353248d2be4c7710e8a0edb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
 
 </head>
@@ -92,16 +92,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#filtrar" id="toc-filtrar" class="nav-link" data-scroll-target="#filtrar">Filtrar</a></li>
   <li><a href="#ordenar" id="toc-ordenar" class="nav-link" data-scroll-target="#ordenar">Ordenar</a></li>
   <li><a href="#mutar" id="toc-mutar" class="nav-link" data-scroll-target="#mutar">Mutar</a></li>
-  <li><a href="#visualizar" id="toc-visualizar" class="nav-link" data-scroll-target="#visualizar">Visualizar</a>
-  <ul class="collapse">
-  <li><a href="#cargar-lo-necesario-1" id="toc-cargar-lo-necesario-1" class="nav-link" data-scroll-target="#cargar-lo-necesario-1">Cargar lo necesario</a></li>
-  <li><a href="#crear-diagramas" id="toc-crear-diagramas" class="nav-link" data-scroll-target="#crear-diagramas">Crear diagramas</a></li>
-  <li><a href="#cambiar-de-escala" id="toc-cambiar-de-escala" class="nav-link" data-scroll-target="#cambiar-de-escala">Cambiar de escala</a></li>
-  <li><a href="#agregar-colores-distintos" id="toc-agregar-colores-distintos" class="nav-link" data-scroll-target="#agregar-colores-distintos">Agregar colores distintos</a></li>
-  <li><a href="#agregar-tamaños-distintos" id="toc-agregar-tamaños-distintos" class="nav-link" data-scroll-target="#agregar-tamaños-distintos">Agregar tamaños distintos</a></li>
-  <li><a href="#facetación" id="toc-facetación" class="nav-link" data-scroll-target="#facetación">Facetación</a></li>
-  </ul></li>
-  <li><a href="#resumir" id="toc-resumir" class="nav-link" data-scroll-target="#resumir">Resumir</a></li>
   </ul>
 </nav>
 </div>
@@ -109,7 +99,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Introducción al Tidyverso</h1>
+<h1 class="title">Organizar</h1>
 </div>
 
 
@@ -7620,294 +7610,6 @@ Adjuntando el paquete: 'dplyr'</code></pre>
 142       475.356</code></pre>
 </div>
 </div>
-</section>
-<section id="visualizar" class="level2">
-<h2 class="anchored" data-anchor-id="visualizar">Visualizar</h2>
-<section id="cargar-lo-necesario-1" class="level3">
-<h3 class="anchored" data-anchor-id="cargar-lo-necesario-1">Cargar lo necesario</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cargamos "ggplot2"</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtramos para 1952 y asignamos una nueva variable</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>gapminder1952 <span class="ot">&lt;-</span> gapminder <span class="sc">|&gt;</span> </span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">1952</span>)</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>gapminder1952</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                     country continent year lifeExp       pop   gdpPercap
-1                Afghanistan      Asia 1952  28.801   8425333    779.4453
-2                    Albania    Europe 1952  55.230   1282697   1601.0561
-3                    Algeria    Africa 1952  43.077   9279525   2449.0082
-4                     Angola    Africa 1952  30.015   4232095   3520.6103
-5                  Argentina  Americas 1952  62.485  17876956   5911.3151
-6                  Australia   Oceania 1952  69.120   8691212  10039.5956
-7                    Austria    Europe 1952  66.800   6927772   6137.0765
-8                    Bahrain      Asia 1952  50.939    120447   9867.0848
-9                 Bangladesh      Asia 1952  37.484  46886859    684.2442
-10                   Belgium    Europe 1952  68.000   8730405   8343.1051
-11                     Benin    Africa 1952  38.223   1738315   1062.7522
-12                   Bolivia  Americas 1952  40.414   2883315   2677.3263
-13    Bosnia and Herzegovina    Europe 1952  53.820   2791000    973.5332
-14                  Botswana    Africa 1952  47.622    442308    851.2411
-15                    Brazil  Americas 1952  50.917  56602560   2108.9444
-16                  Bulgaria    Europe 1952  59.600   7274900   2444.2866
-17              Burkina Faso    Africa 1952  31.975   4469979    543.2552
-18                   Burundi    Africa 1952  39.031   2445618    339.2965
-19                  Cambodia      Asia 1952  39.417   4693836    368.4693
-20                  Cameroon    Africa 1952  38.523   5009067   1172.6677
-21                    Canada  Americas 1952  68.750  14785584  11367.1611
-22  Central African Republic    Africa 1952  35.463   1291695   1071.3107
-23                      Chad    Africa 1952  38.092   2682462   1178.6659
-24                     Chile  Americas 1952  54.745   6377619   3939.9788
-25                     China      Asia 1952  44.000 556263527    400.4486
-26                  Colombia  Americas 1952  50.643  12350771   2144.1151
-27                   Comoros    Africa 1952  40.715    153936   1102.9909
-28          Congo, Dem. Rep.    Africa 1952  39.143  14100005    780.5423
-29               Congo, Rep.    Africa 1952  42.111    854885   2125.6214
-30                Costa Rica  Americas 1952  57.206    926317   2627.0095
-31             Cote d'Ivoire    Africa 1952  40.477   2977019   1388.5947
-32                   Croatia    Europe 1952  61.210   3882229   3119.2365
-33                      Cuba  Americas 1952  59.421   6007797   5586.5388
-34            Czech Republic    Europe 1952  66.870   9125183   6876.1403
-35                   Denmark    Europe 1952  70.780   4334000   9692.3852
-36                  Djibouti    Africa 1952  34.812     63149   2669.5295
-37        Dominican Republic  Americas 1952  45.928   2491346   1397.7171
-38                   Ecuador  Americas 1952  48.357   3548753   3522.1107
-39                     Egypt    Africa 1952  41.893  22223309   1418.8224
-40               El Salvador  Americas 1952  45.262   2042865   3048.3029
-41         Equatorial Guinea    Africa 1952  34.482    216964    375.6431
-42                   Eritrea    Africa 1952  35.928   1438760    328.9406
-43                  Ethiopia    Africa 1952  34.078  20860941    362.1463
-44                   Finland    Europe 1952  66.550   4090500   6424.5191
-45                    France    Europe 1952  67.410  42459667   7029.8093
-46                     Gabon    Africa 1952  37.003    420702   4293.4765
-47                    Gambia    Africa 1952  30.000    284320    485.2307
-48                   Germany    Europe 1952  67.500  69145952   7144.1144
-49                     Ghana    Africa 1952  43.149   5581001    911.2989
-50                    Greece    Europe 1952  65.860   7733250   3530.6901
-51                 Guatemala  Americas 1952  42.023   3146381   2428.2378
-52                    Guinea    Africa 1952  33.609   2664249    510.1965
-53             Guinea-Bissau    Africa 1952  32.500    580653    299.8503
-54                     Haiti  Americas 1952  37.579   3201488   1840.3669
-55                  Honduras  Americas 1952  41.912   1517453   2194.9262
-56          Hong Kong, China      Asia 1952  60.960   2125900   3054.4212
-57                   Hungary    Europe 1952  64.030   9504000   5263.6738
-58                   Iceland    Europe 1952  72.490    147962   7267.6884
-59                     India      Asia 1952  37.373 372000000    546.5657
-60                 Indonesia      Asia 1952  37.468  82052000    749.6817
-61                      Iran      Asia 1952  44.869  17272000   3035.3260
-62                      Iraq      Asia 1952  45.320   5441766   4129.7661
-63                   Ireland    Europe 1952  66.910   2952156   5210.2803
-64                    Israel      Asia 1952  65.390   1620914   4086.5221
-65                     Italy    Europe 1952  65.940  47666000   4931.4042
-66                   Jamaica  Americas 1952  58.530   1426095   2898.5309
-67                     Japan      Asia 1952  63.030  86459025   3216.9563
-68                    Jordan      Asia 1952  43.158    607914   1546.9078
-69                     Kenya    Africa 1952  42.270   6464046    853.5409
-70          Korea, Dem. Rep.      Asia 1952  50.056   8865488   1088.2778
-71               Korea, Rep.      Asia 1952  47.453  20947571   1030.5922
-72                    Kuwait      Asia 1952  55.565    160000 108382.3529
-73                   Lebanon      Asia 1952  55.928   1439529   4834.8041
-74                   Lesotho    Africa 1952  42.138    748747    298.8462
-75                   Liberia    Africa 1952  38.480    863308    575.5730
-76                     Libya    Africa 1952  42.723   1019729   2387.5481
-77                Madagascar    Africa 1952  36.681   4762912   1443.0117
-78                    Malawi    Africa 1952  36.256   2917802    369.1651
-79                  Malaysia      Asia 1952  48.463   6748378   1831.1329
-80                      Mali    Africa 1952  33.685   3838168    452.3370
-81                Mauritania    Africa 1952  40.543   1022556    743.1159
-82                 Mauritius    Africa 1952  50.986    516556   1967.9557
-83                    Mexico  Americas 1952  50.789  30144317   3478.1255
-84                  Mongolia      Asia 1952  42.244    800663    786.5669
-85                Montenegro    Europe 1952  59.164    413834   2647.5856
-86                   Morocco    Africa 1952  42.873   9939217   1688.2036
-87                Mozambique    Africa 1952  31.286   6446316    468.5260
-88                   Myanmar      Asia 1952  36.319  20092996    331.0000
-89                   Namibia    Africa 1952  41.725    485831   2423.7804
-90                     Nepal      Asia 1952  36.157   9182536    545.8657
-91               Netherlands    Europe 1952  72.130  10381988   8941.5719
-92               New Zealand   Oceania 1952  69.390   1994794  10556.5757
-93                 Nicaragua  Americas 1952  42.314   1165790   3112.3639
-94                     Niger    Africa 1952  37.444   3379468    761.8794
-95                   Nigeria    Africa 1952  36.324  33119096   1077.2819
-96                    Norway    Europe 1952  72.670   3327728  10095.4217
-97                      Oman      Asia 1952  37.578    507833   1828.2303
-98                  Pakistan      Asia 1952  43.436  41346560    684.5971
-99                    Panama  Americas 1952  55.191    940080   2480.3803
-100                 Paraguay  Americas 1952  62.649   1555876   1952.3087
-101                     Peru  Americas 1952  43.902   8025700   3758.5234
-102              Philippines      Asia 1952  47.752  22438691   1272.8810
-103                   Poland    Europe 1952  61.310  25730551   4029.3297
-104                 Portugal    Europe 1952  59.820   8526050   3068.3199
-105              Puerto Rico  Americas 1952  64.280   2227000   3081.9598
-106                  Reunion    Africa 1952  52.724    257700   2718.8853
-107                  Romania    Europe 1952  61.050  16630000   3144.6132
-108                   Rwanda    Africa 1952  40.000   2534927    493.3239
-109    Sao Tome and Principe    Africa 1952  46.471     60011    879.5836
-110             Saudi Arabia      Asia 1952  39.875   4005677   6459.5548
-111                  Senegal    Africa 1952  37.278   2755589   1450.3570
-112                   Serbia    Europe 1952  57.996   6860147   3581.4594
-113             Sierra Leone    Africa 1952  30.331   2143249    879.7877
-114                Singapore      Asia 1952  60.396   1127000   2315.1382
-115          Slovak Republic    Europe 1952  64.360   3558137   5074.6591
-116                 Slovenia    Europe 1952  65.570   1489518   4215.0417
-117                  Somalia    Africa 1952  32.978   2526994   1135.7498
-118             South Africa    Africa 1952  45.009  14264935   4725.2955
-119                    Spain    Europe 1952  64.940  28549870   3834.0347
-120                Sri Lanka      Asia 1952  57.593   7982342   1083.5320
-121                    Sudan    Africa 1952  38.635   8504667   1615.9911
-122                Swaziland    Africa 1952  41.407    290243   1148.3766
-123                   Sweden    Europe 1952  71.860   7124673   8527.8447
-124              Switzerland    Europe 1952  69.620   4815000  14734.2327
-125                    Syria      Asia 1952  45.883   3661549   1643.4854
-126                   Taiwan      Asia 1952  58.500   8550362   1206.9479
-127                 Tanzania    Africa 1952  41.215   8322925    716.6501
-128                 Thailand      Asia 1952  50.848  21289402    757.7974
-129                     Togo    Africa 1952  38.596   1219113    859.8087
-130      Trinidad and Tobago  Americas 1952  59.100    662850   3023.2719
-131                  Tunisia    Africa 1952  44.600   3647735   1468.4756
-132                   Turkey    Europe 1952  43.585  22235677   1969.1010
-133                   Uganda    Africa 1952  39.978   5824797    734.7535
-134           United Kingdom    Europe 1952  69.180  50430000   9979.5085
-135            United States  Americas 1952  68.440 157553000  13990.4821
-136                  Uruguay  Americas 1952  66.071   2252965   5716.7667
-137                Venezuela  Americas 1952  55.088   5439568   7689.7998
-138                  Vietnam      Asia 1952  40.412  26246839    605.0665
-139       West Bank and Gaza      Asia 1952  43.160   1030585   1515.5923
-140              Yemen, Rep.      Asia 1952  32.548   4963829    781.7176
-141                   Zambia    Africa 1952  42.038   2672000   1147.3888
-142                 Zimbabwe    Africa 1952  48.451   3080907    406.8841</code></pre>
-</div>
-</div>
-</section>
-<section id="crear-diagramas" class="level3">
-<h3 class="anchored" data-anchor-id="crear-diagramas">Crear diagramas</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear diagrama de dispersión</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gapminder1952, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> gdpPercap)) <span class="sc">+</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Capitulo-02_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear otro diagrama de dispersión</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gapminder1952, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> lifeExp)) <span class="sc">+</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Capitulo-02_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="cambiar-de-escala" class="level3">
-<h3 class="anchored" data-anchor-id="cambiar-de-escala">Cambiar de escala</h3>
-<p>Cambiar el eje <em>x</em> a escala logarítmica:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gapminder1952, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> lifeExp)) <span class="sc">+</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Capitulo-02_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Cambiar ambos ejes a escala logarítmica:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gapminder1952, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> gdpPercap)) <span class="sc">+</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_log10</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Capitulo-02_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="agregar-colores-distintos" class="level3">
-<h3 class="anchored" data-anchor-id="agregar-colores-distintos">Agregar colores distintos</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Agregar color para cada continente</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gapminder1952, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> lifeExp, <span class="at">color =</span> continent)) <span class="sc">+</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Capitulo-02_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="agregar-tamaños-distintos" class="level3">
-<h3 class="anchored" data-anchor-id="agregar-tamaños-distintos">Agregar tamaños distintos</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Agregar tamaños diferentes para el PIB per cápita</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gapminder1952, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> lifeExp,</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">color =</span> continent,</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">size =</span> gdpPercap)) <span class="sc">+</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Capitulo-02_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="facetación" class="level3">
-<h3 class="anchored" data-anchor-id="facetación">Facetación</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear un gráfico por continente</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gapminder1952, <span class="fu">aes</span>(<span class="at">x =</span> pop, <span class="at">y =</span> lifeExp)) <span class="sc">+</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> continent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Capitulo-02_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear facetas por año</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gapminder, <span class="fu">aes</span>(<span class="at">x =</span> gdpPercap, <span class="at">y =</span> lifeExp,</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">color =</span> continent, </span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">size =</span> pop)) <span class="sc">+</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Capitulo-02_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-</section>
-<section id="resumir" class="level2">
-<h2 class="anchored" data-anchor-id="resumir">Resumir</h2>
 </section>
 
 </main>
