@@ -1,0 +1,17 @@
+# Fdb version 4
+["pdflatex"] 1797407286.85561 "/home/lemendozar/Documentos/GitHub/Talleres/Neovim/LaTex/prueba.tex" "build/prueba.pdf" "prueba" 1797407286.94664 0
+  "/home/lemendozar/Documentos/GitHub/Talleres/Neovim/LaTex/prueba.tex" 1797407286.72382 342 24ee0933d0e1c850e45eca25ad42345e ""
+  "/usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1775415801 35752 024fb6c41858982481f6968b5fc26508 ""
+  "/usr/share/texmf-dist/tex/latex/base/article.cls" 1775415801 20144 b966087dda3b194755eb460d32e2ef75 ""
+  "/usr/share/texmf-dist/tex/latex/base/size10.clo" 1775415801 8448 686612a86f0e04f41ea577f5ec7e83d8 ""
+  "/usr/share/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def" 1775415801 30662 bfd6e864f4ffc5018b0e2b6260c3181c ""
+  "/usr/share/texmf-dist/web2c/texmf.cnf" 1775415801 43569 fd570f2fa160877d211e859f687312ba ""
+  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1797399713 30070 2c390b00126b1036e8876b6c3ea4d747 ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1797399696 2328193 c5e58763c403e0c716c0c48987256cca ""
+  "build/prueba.aux" 1797407286.93405 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "prueba.tex" 1797407286.72382 342 24ee0933d0e1c850e45eca25ad42345e ""
+  (generated)
+  "build/prueba.aux"
+  "build/prueba.log"
+  "build/prueba.pdf"
+  (rewritten before read)

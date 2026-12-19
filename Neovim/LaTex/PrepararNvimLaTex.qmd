@@ -1,0 +1,123 @@
+---
+title: "Preparar un entorno LaTex en Neovim"
+author: "Luis Enrique Mendoza"
+lang: es
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+    code-blocks:
+      language-label: true
+---
+
+## 1. Instalar dependencias
+
+Una distribución LaTex es necesaria. Se recomienda *texlive*.
+
+
+```bash
+sudo pacman -S --needed texlive-binextra texlive-basic texlive-latex texlive-latexextra texlive-bibtexextra zathura zathura-pdf-mupdf
+```
+
+## Habilitar ExtraTex en LazyVim
+
+LazyVim cuenta con un Extra oficial para Tex, el cual configura automáticamente VimTex. Sin embargo, aún deben realizarse otras configuraciones.
+
+Se debe ejecutar `:LazyExtras`, buscar `lang.tex` y habilitarlo. Después reiniciar Neovim.
+
+## 3. Configurar VimTex
+
+Debe crearse 'latex.lua' en '~/.config/nvim/lua/plugins/'. Su contenido debe ser el siguiente:
+
+
+```lua
+return {
+  {
+    "lervag/vimtex",
+    lazy = false,
+    init = function()
+      vim.g.vimtex_view_method = "zathura_simple"
+      vim.g.vimtex_view_forward_search_on_start = 1
+      vim.g.vimtex_compiler_method = "latexmk"
+      vim.g.vimtex_compiler_latexmk = {
+        build_dir = "build",
+        options = {
+          "-pdf",
+          "-interaction=nonstopmode",
+          "-synctex=1",
+          "-file-line-error",
+          "-shell-escape",
+        },
+      }
+      vim.g.vimtex_quickfix_mode = 0
+      vim.g.tex_flavor = "latex"
+      vim.g.tex_conceal = "abdmg"
+    end,
+    keys = {
+      { "<localleader>lc", "<cmd>VimtexCompile<cr>", desc = "LaTeX: Compilar" },
+      { "<localleader>lv", "<cmd>VimtexView<cr>", desc = "LaTeX: Ver PDF" },
+      { "<localleader>lk", "<cmd>VimtexClean<cr>", desc = "LaTeX: Limpiar build" },
+    },
+  },
+}
+```
+
+## 4. Configurar texlab LSP
+
+Esta configuración permite que texlab inicie Zathura para búsqueda directa al guardar.
+
+
+```lua
+{
+  "neovim/nvim-lspconfig",
+  opts = {
+    servers = {
+      texlab = {
+        settings = {
+          texlab = {
+            build = {
+              executable = "latexmk",
+              args = {
+                "-pdf",
+                "-interaction=nonstopmode",
+                "-synctex=1",
+                "-outdir=build",
+                "%f",
+              },
+              onSave = true,
+              forwardSearchAfter = true,
+            },
+            forwardSearch = {
+              executable = "zathura",
+              args = { "--synctex-forward", "%l:1:%f", "%p" },
+            },
+            chktex = { onOpenAndSave = true, onEdit = false },
+          },
+        },
+      },
+    },
+  },
+}
+```
+
+## 5. Configurar Zathura
+
+La búsqueda inversa que se realiza en el PDF para dirigirse al código fuente requiere crear o editar el archivo '~/.config/zathura/zathurarc' con el siguiente contenido:
+
+```bash
+map <C-s> synctex_reverse
+```
+
+## 6. Verificar configuración
+
+Abrir algún archivo '.tex' y ejecutar `:VimTexInfo`. Verificar que la salida incluya:
+
+- `compiler: latexmk`
+- `viewer: Zathura`
+- `cmd_forward_search` contiene `--synctex-forward`
+- `cmd_start` contiene `VimTexInverseSearch`
+
+
+
+
+

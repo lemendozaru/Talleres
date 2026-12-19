@@ -1,0 +1,287 @@
+---
+title: "Guía de referencia: Entorno de desarrollo Quarto en Neovim (ArchLinux)"
+author: "Luis Enrique Mendoza"
+lang: es
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+    code-blocks:
+      language-label: true
+---
+
+## 1. Paquetes del sistema
+
+```bash
+sudo pacman -S --needed r python python-pip kitty imagemagick
+```
+
+Instalar R y Python desde los repositorios oficiales, y `npm` solo si más adelante se quiere usar `pyright` (con `pylsp` o `basedpyright` no es necesario).
+
+## 2. Configuración base de LazyVim
+
+### 2.1 Entorno virtual dedicado para plugins de Neovim
+
+```bash
+python -m venv ~/.virtualenvs/neovim
+~/.virtualenvs/neovim/bin/pip install pynvim jupyter_client ipykernel
+```
+
+En `~/.config/nvim/lua/config/options.lua`:
+
+```lua
+vim.g.python3_host_prog = vim.fn.expand("~/.virtualenvs/neovim/bin/python3")
+-- Ruta a jupyter (opcional)
+-- vim.env.JUPYTER_PATH = vim.fn.expand("~/.local/share/jupyter")
+```
+
+### 2.2 Directorio de runtime de Jupyter
+
+```bash
+mkdir -p ~/.local/share/jupyter/runtime
+```
+
+Sin este directorio, Molten falla al inicializar kernels con "No such file or directory".
+
+## 3. Kernels de Jupyter
+
+### 3.1 Kernel de Python
+
+```bash
+source ~/.virtualenvs/neovim/bin/activate
+python -m ipykernel install --user --name python3 --display-name "Python 3"
+```
+
+### 3.2 Kernel de R
+
+Esto se realiza dentro de R.
+
+```r
+install.packages("IRkernel")
+IRkernel::installspec()
+```
+
+Verificar con `jupyter kernelspec list` que aparezcan `ir` y `python3`.
+
+## 4. Servidores LSP
+
+### 4.1 R: languageserver del sistema (sin Mason)
+
+Instalar en R:
+
+```r
+install.packages("languageserver")
+```
+
+Y en el archivo `~/.config/nvim/lua/plugins/lsp.lua`:
+
+```lua
+return {
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        r_language_server = {
+          mason = false,
+          cmd = { "R", "--no-echo", "-e", "languageserver::run()" },
+        },
+        marksman = {
+          filetypes = { "markdown", "quarto" },
+        },
+        pyright = {
+          mason = false,
+          autostart = false,
+        },
+      },
+    },
+  },
+}
+```
+
+Notas clave:
+- `mason = false` evita que Mason intente reinstalar `languageserver` en un entorno aislado (que falla por configuración de CRAN).
+- `pyright` con `mason = false` y `autostart = false` evita el intento de instalación que requiere `npm`.
+
+### 4.2 Python: elegir servidor LSP
+
+En `~/.config/nvim/lua/config/options.lua`:
+
+```lua
+vim.g.lazyvim_python_lsp = "pylsp"
+```
+
+Instalar pylsp:
+
+```bash
+pip install "python-lsp-server[all]"
+```
+
+Alternativa sin npm: `vim.g.lazyvim_python_lsp = "basedpyright"` + `pip install basedpyright`.
+
+## 5. Plugin Quarto + Molten
+
+En `~/.config/nvim/lua/plugins/quarto.lua`:
+
+```lua
+return {
+  {
+    "quarto-dev/quarto-nvim",
+    ft = "quarto",
+    dependencies = {
+      "jmbuhr/otter.nvim",
+      "benlubas/molten-nvim",
+    },
+    opts = {
+      lspFeatures = {
+        languages = { "r", "python", "julia" },
+      },
+      codeRunner = {
+        enabled = true,
+        default_method = "molten",
+      },
+    },
+  },
+  {
+    "benlubas/molten-nvim",
+    build = ":UpdateRemotePlugins",
+    init = function()
+      vim.g.molten_image_provider = "image.nvim"
+      vim.g.molten_output_win_max_height = 20
+      vim.g.molten_virt_text_output = true
+    end,
+  },
+  {
+    "3rd/image.nvim",
+    build = false,
+    lazy = false,
+    opts = {
+      backend = "kitty",
+      processor = "magick_cli",
+      max_width = 100,
+      max_height = 20,
+      max_height_window_percentage = math.huge,
+      max_width_window_percentage = math.huge,
+      window_overlap_clear_enabled = true,
+      window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "" },
+    },
+  },
+}
+```
+
+Puntos críticos:
+- `build = ":UpdateRemotePlugins"` es obligatorio para registrar los comandos de Molten.
+- Si los comandos de Molten no existen, ejecutar manualmente `:UpdateRemotePlugins` y reiniciar Neovim por completo.
+- `otter.nvim` habilita el autocompletado LSP dentro de los bloques de código.
+
+## 6. Atajos de teclado para ejecución
+
+En `~/.config/nvim/lua/config/keymaps.lua`:
+
+```lua
+local runner = require("quarto.runner")
+vim.keymap.set("n", "<localleader>rc", runner.run_cell, { desc = "Ejecutar celda actual", silent = true })
+vim.keymap.set("n", "<localleader>ra", runner.run_above, { desc = "Ejecutar celdas superiores", silent = true })
+vim.keymap.set("n", "<localleader>rA", runner.run_all, { desc = "Ejecutar todas las celdas", silent = true })
+vim.keymap.set("n", "<localleader>rl", runner.run_line, { desc = "Ejecutar línea actual", silent = true })
+vim.keymap.set("v", "<localleader>r", runner.run_range, { desc = "Ejecutar selección", silent = true })
+```
+
+## 7. Visualización de bloques de código
+
+En `~/.config/nvim/lua/config/options.lua` para evitar que los backticks se oculten:
+
+```lua
+vim.opt.conceallevel = 0
+```
+
+O por tipo de archivo:
+
+```lua
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "quarto", "markdown" },
+  callback = function()
+    vim.opt_local.conceallevel = 0
+  end,
+})
+```
+
+## 8. Flujo de trabajo diario
+
+1. Abrir un archivo `.qmd` en Neovim.
+2. Inicializar el kernel según el lenguaje del cuaderno:
+   - `:MoltenInit ir` (para R)
+   - `:MoltenInit python3` (para Python)
+   - Ambos si el cuaderno mezcla lenguajes.
+3. Colocar el cursor dentro de un bloque de código y ejecutar `<localleader>rc`.
+4. Para vista previa: `:QuartoPreview` (se actualiza al guardar).
+
+## 9. Verificación de la instalación
+
+| Comando | Resultado esperado |
+|---|---|
+| `:checkhealth molten` | Sin errores de Python provider |
+| `:MoltenInfo` | Comando reconocido (no "Not an editor command") |
+| `:lua print(vim.inspect(vim.fn.MoltenAvailableKernels()))` | Lista con `ir` y `python3` |
+| `:LspInfo` (en `.R`) | `r_language_server` conectado con comando `R --no-echo -e languageserver::run()` |
+| `:LspInfo` (en `.py`) | `pylsp` conectado |
+| `:LspInfo` (en `.qmd`) | `marksman` conectado con `filetypes` incluyendo `quarto` |
+| `jupyter kernelspec list` | `ir` y `python3` presentes |
+
+## 10. Problemas conocidos y soluciones
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| Mason no instala `languageserver` | Entorno aislado con CRAN inaccesible | `mason = false` + usar R del sistema |
+| Mason no instala `pyright` | Falta `npm` | Usar `pylsp` o `basedpyright`, o instalar `npm` |
+| `:MoltenInit` dice "no existe" | Kernel no registrado en Jupyter | `jupyter kernelspec list` + registrar con `IRkernel::installspec()` / `ipykernel install` |
+| "No such file or directory" al iniciar kernel | Falta directorio `runtime` | `mkdir -p ~/.local/share/jupyter/runtime` |
+| "orden desconocida" al ejecutar línea | Molten no registró remote plugins | `:UpdateRemotePlugins` + reiniciar Neovim |
+| "requires a Python provider" | `python3_host_prog` no configurado | Crear venv, instalar `pynvim` y `jupyter_client`, configurar `python3_host_prog` |
+| Backticks desaparecen en bloques de código | Conceal de treesitter | `conceallevel = 0` |
+| `[Molten] image.nvim not found` | image.nvim no instalado o no cargado | Agregar bloque `3rd/image.nvim` con `lazy = false` |
+| Gráfico solo ocupa espacio, no se renderiza | Kwi/Ghostty con protocolo de imágenes Kitty incompleto | Cambiar a Kitty; activar `molten_virt_text_output = true` |
+| Atajos de Quarto en `keymaps.lua` no funcionan | `require("quarto.runner")` se ejecuta antes de cargar el plugin | Colocar atajos en campo `keys` de `quarto-nvim` |
+
+## 11. Atajos de teclado adicionales
+
+Estos comandos que se muestran deben ir en el archivo `~/.config/nvim/lua/config/keymaps.lua`.
+
+### Cambiar entre bloques de código
+
+```lua
+vim.keymap.set("n", "[c", "[[c", { desc = "Bloque de código anterior" })
+vim.keymap.set("n", "]c", "]]c", { desc = "Siguiente bloque de código" })
+```
+
+### Insertar bloques de código
+
+```lua
+vim.keymap.set("n", "<A-i>", "o```{r}\n```<Esc>kA", { desc = "Insertar bloque R" })
+vim.keymap.set("n", "<A-I>", "o```{python}\n```<Esc>kA", { desc = "Insertar bloque Python" })
+```
+
+### Insertar operador de asignación y pipe R
+
+```lua
+vim.keymap.set("i", "<A-->", "<-", { desc = "Insertar operador de asignación R" })
+vim.keymap.set("i", "<A-+>", "|>", { desc = "Insertar pipe nativo de R" })
+```
+
+
+## 12. Resumen de atajos de teclado
+
+| Modo | Atajo | Acción |
+|---|---|---|
+| : | `MoltenInit` | Seleccionar e iniciar kernel |
+| : | `MoltenDeInit` | Cerrar todos los kernels |
+| : | `QuartoPreview` | Generar la vista previa |
+| N | `\rc` | Ejecutar celda actual |
+| N | `\ra` | Ejecutar celdas superiores |
+| N | `\rA` | Ejecutar todas las celdas |
+| N | `\rl` | Ejecutar línea actual |
+| N | `[c` | Ir al bloque de código anterior |
+| N | `]c` | Ir al siguiente bloque de código |
+| I | `Alt+i` | Insertar bloque R | 
+| I | `Alt+I` | Insertar bloque Python |
+| I | `Alt+-` | Insertar operador de asignación R `<-` |
+| I | `Alt++` | Insertar pipe R |

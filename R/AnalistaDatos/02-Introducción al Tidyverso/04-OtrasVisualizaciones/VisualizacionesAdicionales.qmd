@@ -1,9 +1,8 @@
 ---
-title: "VisualizacionesAdicionales"
+title: "Visualizaciones Adicionales"
 format: 
   html:
     toc: true
-editor: visual
 ---
 
 ## Cargar lo necesario
@@ -14,7 +13,23 @@ library(dplyr)
 library(ggplot2)
 
 # Datos
-gapminder <- read.csv("datasets/gapminder.tsv")
+gapminder <- read.csv("datasets/gapminder.tsv", sep = "\t")
+head(gapminder)
 ```
 
 ## Gráficos de líneas
+
+
+```{r}
+gapminder1957 <- gapminder |>
+  filter(year == 1957) |>
+  group_by(continent)
+```
+
+
+```{r}
+ggplot(gapminder1957, aes(x = continent, y = lifeExp))+
+  geom_point()
+```
+
+

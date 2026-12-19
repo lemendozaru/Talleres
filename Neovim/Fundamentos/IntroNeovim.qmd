@@ -1,0 +1,560 @@
+---
+title: "Introducción a Neovim"
+author: "Luis Enrique Mendoza"
+lang: es
+format:
+  html:
+    toc: true
+    code-overflow: wrap
+    code-blocks: 
+      language-label: true
+---
+
+## 1. CAMBIAR DE MODO 
+
+El modo en el que se encuentra Vim por defecto es el *Normal*. Si no se está seguro de cuál modo está activo, presionar {{<kbd Esc>}} devuelve al modo Normal.
+
+| Atajo | Modo |
+|---|---|
+| {{<kbd i>}}	|	Insertar |
+| {{<kbd Esc >}}	|	Normal |
+| {{<kbd v>}} |	Visual |
+| {{<kbd :>}}	|	Comando |
+
+El modo normal permite navegar a través del documento. El modo *Insertar* es el que permite únicamente escribir. Por otro lado, el modo Visual habilita la selección de texto y por último, el modo Comando permite escribir órdenes a Vim.
+
+## 2. NAVEGACIÓN EN MODO NORMAL
+
+Las teclas que funcionan como las flechas direccionales, es decir, permiten moverse a través del texto, son:
+
+| Atajo | Dirección |
+|---|---|
+| {{<kbd H>}} |	Izquierda |
+| {{<kbd J>}}	|	Abajo |
+| {{<kbd K>}} |	Arriba |
+| {{<kbd L>}}	|	Derecha |
+
+## 3. SELECCIÓN EN MODO VISUAL
+
+Después de colocar el cursor en el caracter donde comenzará la selección, desde el modo Normal, presionar {{<kbd v>}} y mediante las teclas de navegación moverse a través del texto a seleccionar.
+
+## 4. MODO COMANDO
+
+Se habilita presionando {{<kbd :>}}, lo cual permite escribir órdenes a Vim.
+
+| Atajo | Acción |
+|---|---|
+| {{<kbd q>}}	|	Salir si no hay cambios |
+| {{<kbd q!>}}	|	Salir sin guardar los cambios |
+| {{<kbd qw>}}	|	Salir guardando los cambios hechos |
+| {{<kbd w>}}	|	Guardar cambios |
+
+Estos comandos se ejecutan presionando {{<kbd Enter>}} justo después del comando.
+
+## 5. INSERTAR LÍNEA
+
+Basta con colocar el cursor en modo normal en la línea arriba de la cual se desea insertar la nueva y se presiona {{<kbd o>}}. El cursor abrirá la línea nueva en modo Insertar. 
+
+## 6. EDITAR ARCHIVO
+
+Dentro de Vim, se puede abrir un archivo ya existente, siempre y cuando se encuentre en la carpeta donde Vim fue abierto, es decir, equivale al comando `Open file`. Si el archivo no existe, se creará. El comando que permite esta acción es:
+
+{{<kbd :e>}}	Editar o crear archivo en la misma carpeta de Vim
+
+## 7. CONFIGURACIÓN BÁSICA
+
+Para comenzar a darle a Neovim mayor utilidad como entorno de desarrollo, se puede iniciar con unos cuantos añadidos. Por ejemplo, la numeración y el ajuste de líneas.
+
+Para ello, mediante la terminal debe dirigirse a la carpeta oculta '~/.config'. En dicha carpeta se crea, en caso de no existir, otra carpeta que se llamará 'nvim' (mediante el comando `mkdir nvim`).
+
+Se comprueba que dicha carpeta exista con un `ls` dentro de '~/.config'. Se entra en ella y se crea un archivo nuevo, mediante Neovim, llamado 'init.lua' con el comando `nvim init.lua`. Dentro del archivo se escriben las siguientes líneas:
+
+```lua
+vim.opt.number = true
+vim.opt.wrap = true
+```
+
+Las cuales habilitan la numeración y el ajuste de línea, respectivamente.
+
+
+## 8. NAVEGACIÓN (VIM MOTIONS)
+
+Es donde Neovim comienza a brillar. Si se desea moverse nueve líneas debajo, basta con escribir dicho número seguido de la tecla de navegación correspondiente, dejando el comando como {{<kbd 9j>}}. Si se desea volver al punto inicial, basta con {{<kbd 9k>}}.
+
+También funciona a la izquierda o a la derecha, aunque en esos casos no son las óptimas.
+
+Otros atajos son:
+
+{{<kbd 0>}}	Ir al inicio de la línea
+
+{{<kbd $>}}	Ir al final de la línea
+
+{{<kbd ^>}} Ir al inicio del texto
+
+Cabe mencionar que el último se refiere a espacios que no se corresponden con tabulaciones, por lo que si se identa el código de manera correcta, pierde utilidad.
+
+## 9. NAVEGACIÓN POR PALABRAS
+
+Atajos para moverse entre palabras, incluyendo caracteres como las comas.
+
+{{<kbd w>}}	Avanzar al inicio de la siguiente palabra
+
+{{<kbd W>}}	Saltar al inicio de la siguiente palabra, ignorando otros caracteres
+
+{{<kbd b>}}	Retroceder al inicio de la palabra anterior
+
+{{<kbd B>}}	Retroceder al inicio de la palabra anterior, ignorando otros caracteres
+
+{{<kbd e>}}	Avanzar al final de la siguiente palabra
+
+{{<kbd E>}}	Avanzar al final de la siguiente palabra, ignorando símbolos.
+
+También funcionan los Vim Motions, por lo que si se desea avanzar cinco palabras, basta con `5w` o si se desea retroceder dos, pues `2b`.
+
+## 10. NAVEGACIÓN POR BÚSQUEDA
+
+Es posible moverse entre caracteres por medio de una búsqueda. Se presiona {{<kbd f>}} seguida por la letra o símbolo a la que se desea mover el cursor. Por ejemplo:
+
+{{<kbd fa>}}	Mueve el cursor hacia delante hasta la primera letra 'a'
+
+{{<kbd Fa>}}	Mueve el cursor hasta la primera 'a' que encuentre atrás
+
+Es sensible a mayúsculas y minúsculas.
+
+Estos comandos de búsqueda pueden repetirse mediante {{<kbd ;>}} y {{<kbd ,>}}, siendo el primero hacia delante y el segundo hacia atrás. Otros comandos útiles son:
+
+{{<kbd t>}}	Avanza hasta antes del caracter especificado
+
+{{<kbd T>}}	Retrocede hasta después del caracter indicado
+
+
+## 11. NAVEGACIÓN POR PÁRRAFOS
+
+{{<kbd \{>}}	Mueve el cursor al inicio del párrafo anterior
+
+{{<kbd \}>}}	Mueve el cursor al inicio del siguiente párrafo
+
+## 12. NAVEGACIÓN POR AGRUPAMIENTO
+
+Permite moverse entre paréntesis, corchetes y llaves.
+
+{{<kbd \%>}}	Se mueve a otro paréntesis, por ejemplo
+
+## 13. NAVEGACIÓN POR LÍNEAS
+
+{{<kbd Ctrl-ENTER>}}	Permite moverse al inicio de cada línea.
+
+{{<kbd gg>}}	Lleva a la primera línea del documento
+
+{{<kbd G>}} 	Lleva a la última línea del documento
+
+{{<kbd :4>}}	Lleva, por ejemplo, a la línea 4
+
+## 14. NAVEGACIÓN POR VISIBILIDAD
+
+{{<kbd H>}}	Ir a la primera línea visible en pantalla
+
+{{<kbd M>}}	Ir a la línea en medio de la pantalla
+
+{{<kbd L>}}	Ir a la última línea visible
+
+## 15. SCROLLEAR
+
+{{<kbd Ctrl-f>}}	Moverse hacia delante hasta la primera línea no visible
+
+{{<kbd Ctrl-b>}}	Moverse hacia la última línea no visible
+
+{{<kbd Ctrl-d>}}	Moverse 10 líneas adelante
+
+{{<kbd Ctrl-u>}}	Moverse 10 líneas atrás
+
+## 16. MARCADORES
+
+Permiten marcar líneas a donde se desee ir rápidamente.
+
+{{<kbd m>}} \<letra o número\>:	Marca la línea del cursor con la etiqueta indicada
+
+{{<kbd \'>}} \<letra o número\>:	Se mueve a la línea marcada
+
+{{<kbd m>}} \<letra mayúscula\>: Crea una marca global
+
+{{<kbd \'>}} \<letra mayúscula\>:	Va hacia la marca global
+
+Las marcas globales permiten moverse entre líneas que se encuentran en diferentes archivos abiertos en Neovim.
+
+`:marks`:	Muestra los marcadores creados
+
+`:delm` \<letra o número\>:	Borra la marca indicada
+
+Este comando admite rangos, por ejemplo: `:delm 1-9`, borra todas las marcas del 1 al 9.
+
+## 17. MODOS DE INSERTAR
+
+Estando en modo Normal, se entra al modo Insertar presionando una de varias teclas:
+
+{{<kbd i>}}	Modo Insertar a la izquierda del cursor
+
+{{<kbd a>}}	Modo Insertar a la derecha del cursor
+
+{{<kbd I>}}	Modo Insertar al inicio de la línea
+
+{{<kbd A>}}	Modo Insertar al final de la línea
+
+{{<kbd o>}}	Modo Insertar en la siguiente línea
+
+{{<kbd O>}}	Modo insertar en la línea anterior 
+
+## 18. ELIMINAR TEXTO
+
+Requiere pasar al modo Visual con {{<kbd v>}}, pero después de haber posicionado el cursor al inicio o al final de lo que se desea borrar. Ya ahí, se selecciona el texto con las teclas de navegación y se presiona {{<kbd d>}}. 
+
+Se puede eliminar el texto por medio de las teclas habituales de {{<kbd Supr>}} o {{<kbd Backspace>}} en modo Insertar, pero con la diferencia que {{<kbd d>}} permite recuperar el texto eliminado presionando en modo Normal la tecla {{<kbd p>}}.
+
+Si se desea eliminar un solo caracter, vale con colocar el cursor sobre el mismo y presionar {{<kbd x>}} sin tener que pasar al modo Visual.
+
+{{<kbd d>}}	Elimina la selección actual
+
+{{<kbd p>}}	Pega el contenido "eliminado"
+
+{{<kbd x>}}	Elimina el caracter sobre el que está el cursor
+
+{{<kbd D>}}	Elimina desde el cursor hasta el fin de línea
+
+`dd`	Elimina toda la línea
+
+`d0`	Elimina desde el cursor hasta el inicio de la línea
+
+`dw`	Elimina desde el cursor hasta el final de palabra
+
+`dW`	Elimina desde el cursor hasta el final de palabra, incluyendo símbolos
+
+`db`	Elimina desde el cursor hacia atrás una palabra
+
+`df` \<caracter\>	Elimina desde el cursor hasta el primer \<caracter\>
+
+`dF` \<caracter\>	Elimina desde el cursor hasta el \<caracter\> pero hacia atrás
+
+`dt` \<caracter\>	Elimina desde el cursor pero excluyendo al \<caracter\>
+
+`d<número>w`	Elimina el número especificado de palabras
+
+## 19. CAMBIAR TEXTO
+
+{{<kbd c>}}	Borra el texto seleccionado y entra en modo Insertar
+
+{{<kbd C>}}	Borra desde el cursor hasta el fin de línea
+
+{{<kbd s>}}	Cambia el caracter bajo el cursor
+
+`cc`	Cambia toda la línea actual
+
+`c0`	Cambia desde el cursor hasta el inicio de línea
+
+`cw`	Cambia una palabra
+
+`c3w`	Cambiar tres palabras
+
+`cW`	Cambiar toda la palabra, incluyendo símbolos
+
+`cb`	Cambia la palabra desde el cursor hacia atrás
+
+`cf<char>`	Cambia desde el cursor incluyendo el `<char>`
+
+## 20. OBJETOS DE TEXTO
+
+Esto es útil para eliminar o cambiar palabras enteras sobre las cuales se encuentra el cursor.
+
+`diw`	Elimina la palabra bajo el cursor
+
+`ciw`	Cambia la palabra bajo el cursor
+
+También funciona para eliminar o cambiar el contenido de paréntesis, corchetes, llaves, etc. Por ejemplo:
+
+`di(`	Elimina el contenido entre paréntesis, sin importar en qué parte de la línea se encuentre el cursor
+
+`ci(`	Cambia el contenido del paréntesis
+
+`da(`	Elimina los paréntesis y su contenido
+
+`dap`	Elimina el párrafo
+
+`das`	Elimina la sentencia
+
+## 21. REPETIR COMANDOS
+
+Sirve para aplicar la misma orden sin fin, hasta que se presione la tecla {{<kbd Esc>}}.
+
+{{kbd .>}}	Repetir el último comando ejecutado
+
+## 22. MODO REEMPLAZAR
+
+Aunque parezca ser igual a cambiar texto, en realidad es una manera de cambiar caracteres sin salir del modo Normal. También funciona con varios caracteres dentro del modo Visual.
+
+{{<kbd r>}}	Reemplaza lo que está debajo del cursor
+
+## 23. DESHACER CAMBIOS
+
+{{<kbd u>}}	Deshacer el último cambio, o los cambios necesarios tras presionar varias veces
+{{kbd Ctrl-r>}}	Rehacer cambios
+
+## 24. COPIAR Y PEGAR
+
+Para pocos caracteres:
+
+{{<kbd y>}}	Yankea o copia la selección en modo visual
+
+{{<kbd p>}}	Pegar lo copiado después del cursor
+
+{{<kbd P>}}	Pegar lo copiado antes del cursor
+
+Para varios caracteres:
+
+`yy`	Copiar la línea completa
+
+`5p`	Pegar el contenido 5 veces
+
+{{<kbd Y>}}	Copia desde el cursor hasta el fin de línea
+
+`y0`	Copia desde el cursor hasta el inicio de línea
+
+Para objetos de texto:
+
+`yiw`	Yankear la palabra bajo el cursor
+`y2w`	Yankear dos palabras
+`yi(`	Yankear el contenido de los paréntesis
+`yi'` Yankear el contenido de las comillas
+
+## 25. VERIFICAR ESTADO
+
+Resulta buena idea verificar que la instalación cumple lo necesario para trabajar con Neovim. Basta con ejecutar el comando
+
+`:checkhealth`	Verificar si los paquetes necesarios están instalados
+
+## 26. MAYÚSCULAS Y MINÚSCULAS
+
+Colocar el cursor sobre las letras si se desea transformar y presionar {{<kbd \~>}}.
+
+{{<kbd \~>}}	|	Alterna el caso del caracter bajo el cursor
+
+`g~w`	Alterna el caso de la palabra
+
+`g~~`	Alterna el caso de toda la línea
+
+`g~$`	Alterna desde el cursor hasta fin de línea
+
+`gUw`	Cambia a mayúsculas toda la palabra
+
+`guw`	Cambia a minúsculas toda la palabra
+
+`guu`	Cambia toda la línea a minúsculas
+
+
+## 27. EDITAR LÍNEAS
+
+{{<kbd J>}}	Unifica la línea actual con la siguiente agregando un espacio
+
+`gJ`	Lo mismo pero sin el espacio
+
+Otra manera es seleccionar las líneas en modo Visual y enseguida presionar {{<kbd J>}} para unirlas.
+
+`>>`	Identar a la derecha
+
+`<<`	Identar a la izquierda
+
+`==`	Autoidentar línea
+
+`gg` - `=G`	Autoidentar todo el documento
+
+## 28. MODO VISUAL INTERMEDIO
+
+Este modo permite seleccionar el texto a partir de la posición del cursor y extenderla mediante las teclas de navegación. Al texto seleccionado se le puede transformar, cambiar o borrar.
+
+{{<kbd o>}}	Permite cambiar el cursor de extremo en la selección, permitiendo acortar o extender la misma.
+
+`gv`	Regresar a la última selección
+
+`ve`	Seleccionar la palabra hasta su final
+
+`viw`	Selecciona la palabra bajo el cursor
+
+`vi(`	Selecciona el contenido del paréntesis
+
+`vap`	Selecciona el párrafo
+
+## 29. MODO VISUAL LINE
+
+Se accede con {{<kbd V>}} y selecciona toda la línea bajo el cursor.
+
+## 30. MODO VISUAL BLOCK
+
+{{<kbd Ctrl-q>}}	Entra en modo visual block
+
+{{<kbd O>}}	Mueve el cursor al principio del bloque seleccionado
+
+{{<kbd I>}}	Inserta texto antes del primer caracter de cada línea. Requiere salir del modo (presionar {{<kbd Esc>}})
+
+{{<kbd A>}}	Inserta texto después del último caracter de cada línea seleccionada
+
+## 31. MODO BÚSQUEDA
+
+{{<kbd \/>}}	Busca hacia delante la palabra o patrón indicado
+
+{{<kbd n>}}	Repite la última búsqueda hacia delante
+
+{{<kbd N>}}	Repite la última búsqueda hacia atrás
+
+`:noh`	Limpia el resaltado de búsqueda
+
+{{<kbd ?>}}	Busca hacia atrás la palabra o patrón indicados
+
+{{<kbd *>}}	Busca hacia delante la palabra bajo el cursor
+
+{{<kbd #>}}	Busca hacia atrás la palabra bajo el cursor
+
+## 32. SUSTITUIR TEXTO
+
+Para una sola palabra:
+
+`:s`	`/palabraVieja/palabraNueva`
+
+Para varias líneas:
+
+`:1,4`	`/palabraVieja/palabraNueva` para las líneas 1 a 4
+
+Otra manera es seleccionar todas las líneas necesarias mediante el modo Visual y usar el primer comando.
+
+Si se desea reemplazar una palabra en todo el documento, puede hacerse:
+
+`:%s`	`/palabraVieja/palabraNueva`
+
+Puede usarse una bandera `c` para seleccionar de manera interactiva las palabras a sustituir:
+
+`:%s`	`/palabraVieja/palabraNueva/c`
+
+## 33. REGISTROS
+
+Son espacios temporales en donde Vim almacena el texto copiado o seleccionado. Para acceder a ellos, basta con:
+
+`:reg`	Muestra el contenido de los registros
+
+`"1 - "9`	Guarda el historial de lo borrado
+
+`"0`	Guarda el último texto copiado
+
+`""`	Guarda lo último borrado o copiado
+
+`"*`	Guarda el portapapeles del SO (Linux)
+
+`"9p`	Recuperar el registro "9
+
+`"*p`	Recuperar el portapapeles del SO si no están sincronizados
+
+`":`	Guarda el último comando usado
+
+`"%`	Guarda la ruta del archivo actual
+
+`"/`	Guarda la última búsqueda realizada
+
+`"ayy`	Copia la línea actual en registro "a
+
+## 34. MACROS
+
+Permiten grabar una secuencia de comandos.
+
+`qq`	Comienza a grabar en el registro ["q]
+
+{{<kbd q>}}	Detiene la grabación
+
+`@q`	Ejecuta el macro grabado en el registro ["q]
+
+`@@`	Repite la ejecución de la última macro
+
+`5@@`	Repite 5 veces la ejecución de la macro
+
+Siempre debe realizarse la secuencia completa, comenzando por el principio de la línea que se modificará y finalizando al principio de la siguiente, etcétera.
+
+## 35.EDITAR MACROS
+
+`"qp`	Recuperar el registro donde se guardó la macro
+
+Esto permite ver la secuencia grabada en la macro, editarla y posteriormente pegarla en el registro:
+
+`"qyy`	Permite grabar la macro de nuevo
+
+## 36. VENTANAS
+
+`:sp`	Divide la ventana horizontalmente
+
+{{<kbd Ctrl>}} - `ww`	Cambiar a la siguiente ventana
+
+`:q`	Cerrar la ventana actual
+
+{{<kbd Ctrl>}} - `wj`	Cambiar a la ventana inferior
+
+{{<kbd Ctrl>}} - `wk`	Cambiar a la ventana superior
+
+`:vsp`	Divide la ventana verticalmente
+
+{{<kbd Ctrl>}} - `wh`	Cambia a la ventana izquierda
+
+{{<kbd Ctrl>}} - `wl`	Cambia a la ventana derecha
+
+{{<kbd Ctrl>}} - `w-`	Disminuir altura de ventana en una línea
+
+{{<kbd Ctrl>}} - `w+`	Aumentar altura de ventana en una línea
+
+`5`{{<kbd Ctrl>}} - `w+`	Aumentar altura en cinco líneas
+
+{{<kbd Ctrl>}} - {{<kbd \>>}}	Incrementa el ancho de ventana
+
+`5`{{<kbd Ctrl>}} - `w<`	Disminuir 5 veces la anchura de la ventana
+
+{{<kbd Ctrl>}} - `w_`	Maximiza la altura de la ventana
+
+{{<kbd Ctrl>}} - `w|`	Maximiza la anchura de la ventana
+
+{{<kbd Ctrl>}} - `w=`	Iguala el tamaño de todas las ventanas
+
+`:e`	Abre un archivo en la ventana actual
+
+`:wqa`	Salir y guardar todos lo buffers
+
+`:bd`	Cerrar el buffer
+
+## 37. PESTAÑAS
+
+`:tabnew`	Crea una nueva pestaña vacía
+
+`:e`	Abrir archivo
+
+`:tabn`	Cambiar a la siguiente pestaña
+
+`:tabp`	Cambiar a la pestaña previa
+
+`:tabclose`	Cerrar la pestaña actual
+
+`:tabonly`	Cerrar todas las pestañas excepto la actual
+
+## 38. PREPARANDO NEOVIM PARA SU CONFIGURACIÓN
+
+Debe crearse una carpeta dentro de la ruta '~/.config/nvim' a la cual se nombrará "lua" (`mkdir lua`). 
+
+Se entra en la carpeta recién creada y se crea otra dentro que se llamará 'config'. Adentro se copia el archivo de configuración creado anteriormente, el cual se llama 'init.lua'. Se debe estar seguro de realizar la copia dentro de la carpeta 'config'.
+
+```bash
+cp ../../init.lua options.lua
+```
+
+Lo siguiente es dirigirse a la carpeta donde se encuentra 'init.lua' y editarlo, de tal manera que su contenido se borre y se deje únicamente la línea:
+
+```lua
+require("config/options")
+```
+
+Es buena idea cerrar todo archivo y volver a abrirlo para verificar que todo sigue funcionando correctamente.
+
+## 39. GESTOR DE PLUGINS
+
+Se instalará *lazyvim* para gestionar los plugins y temas. Las instrucciones y dependencias se encuentran en el sitio [lazyvim.org](lazyvim.org).
+
+
