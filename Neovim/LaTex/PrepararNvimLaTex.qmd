@@ -27,7 +27,7 @@ Se debe ejecutar `:LazyExtras`, buscar `lang.tex` y habilitarlo. Después reinic
 
 ## 3. Configurar VimTex
 
-Debe crearse 'latex.lua' en '~/.config/nvim/lua/plugins/'. Su contenido debe ser el siguiente:
+Debe crearse 'latex.lua' en '~/.config/nvim/lua/plugins/'. Su contenido, considerando que el visor PDF será Okular, debe ser el siguiente:
 
 
 ```lua
@@ -36,7 +36,8 @@ return {
     "lervag/vimtex",
     lazy = false,
     init = function()
-      vim.g.vimtex_view_method = "zathura_simple"
+      vim.g.vimtex_view_general_viewer = "okular"
+      vim.g.vimtex_view_general_options = "--unique file:@pdf#src:@line@tex"
       vim.g.vimtex_view_forward_search_on_start = 1
       vim.g.vimtex_compiler_method = "latexmk"
       vim.g.vimtex_compiler_latexmk = {
@@ -64,7 +65,7 @@ return {
 
 ## 4. Configurar texlab LSP
 
-Esta configuración permite que texlab inicie Zathura para búsqueda directa al guardar.
+Esta configuración permite que texlab inicie Okular para búsqueda directa al guardar.
 
 
 ```lua
@@ -88,8 +89,8 @@ Esta configuración permite que texlab inicie Zathura para búsqueda directa al 
               forwardSearchAfter = true,
             },
             forwardSearch = {
-              executable = "zathura",
-              args = { "--synctex-forward", "%l:1:%f", "%p" },
+              executable = "okular",
+              args = { "--unique", "file:%p#src:%l%f" },
             },
             chktex = { onOpenAndSave = true, onEdit = false },
           },
@@ -100,20 +101,40 @@ Esta configuración permite que texlab inicie Zathura para búsqueda directa al 
 }
 ```
 
-## 5. Configurar Zathura
+## 5. Configurar Okular 
 
-La búsqueda inversa que se realiza en el PDF para dirigirse al código fuente requiere crear o editar el archivo '~/.config/zathura/zathurarc' con el siguiente contenido:
+La búsqueda inversa que se realiza en el PDF para dirigirse al código fuente requiere editar las preferencias del editor en la configuración de Okular, yendo para tal fin hacia la categoría *Editor* y cambiarlo a *Editor de texto personalizado* con la orden:
 
 ```bash
-map <C-s> synctex_reverse
+nvim --headless -c "VimtexInverseSearch %l '%f'"
 ```
 
-## 6. Verificar configuración
+## 6. Atajos de teclado
 
-Abrir algún archivo '.tex' y ejecutar `:VimTexInfo`. Verificar que la salida incluya:
+| Atajo | Acción |
+|---|---|
+| `\lc` | Compilación única |
+| `\lv` | Ver PDF |
+| `\lk` | Limpiar archivos de compilación |
+| {{<kbd Mayús-Clic>}} | Búsqueda inversa al código fuente |
+
+
+## 7. Verificar configuración
+
+Crear el archivo 'prueba.tex', agregar el siguiente contenido:
+
+
+```latex
+\documentclass{article}
+\begin{document}
+  ¡Hola, mundo!
+\end{document}
+```
+
+Ejecutar la compilación única y comprobar que se abre el documento en Okular. También ejecutar `:VimTexInfo` y verificar que la salida incluya:
 
 - `compiler: latexmk`
-- `viewer: Zathura`
+- `viewer: Okular`
 - `cmd_forward_search` contiene `--synctex-forward`
 - `cmd_start` contiene `VimTexInverseSearch`
 
